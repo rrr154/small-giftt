@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buket Doa & Pesan Langit ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Lora:ital,wght@0,400;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --sky-blue: #dcedf1;
+            --cream: #fdf6ec;
+            --blush: #e8c4b0;
+            --mocha: #8b6355;
+            --deep: #4a3728;
+            --dusty: #c49a82;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: linear-gradient(to bottom, var(--sky-blue) 0%, var(--cream) 100%);
+            font-family: 'Lora', serif;
+            color: var(--deep);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 40px 20px 80px;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.5;
+        }
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50px;
+            z-index: 1;
+            filter: blur(10px);
+            animation: moveClouds linear infinite;
+        }
+        @keyframes moveClouds { from{transform:translateX(-250px)} to{transform:translateX(110vw)} }
+        .header { text-align: center; margin-bottom: 40px; z-index: 10; }
+        .header h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-style: italic; color: var(--mocha); }
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 520px;
+            width: 100%;
+            z-index: 10;
+        }
+        .visual-area { display: flex; flex-direction: column; align-items: center; }
+        .bouquet-box {
+            position: relative;
+            width: 280px; height: 280px;
+            background: rgba(255,255,255,0.2);
+            border: 2px dashed white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .flower { position: absolute; font-size: 2.2rem; cursor: pointer; transition: all 0.5s; z-index: 20; }
+        .vase-container { position: relative; text-align: center; margin-top: 20px; }
+        .vase-icon { font-size: 5rem; position: relative; z-index: 5; }
+        .flowers-in-vase {
+            position: absolute;
+            bottom: 60px; left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            display: flex;
+            flex-wrap: wrap-reverse;
+            justify-content: center;
+            z-index: 4;
+        }
+        #prayer-list {
+            width: 100%;
+            max-width: 480px;
+            margin-top: 36px;
+            padding: 0 4px;
+        }
+        .prayer-item {
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            background: rgba(255,251,244,0.7);
+            border-left: 3px solid var(--blush);
+            border-radius: 2px;
+            font-size: 0.97rem;
+            line-height: 1.7;
+            animation: fadeIn 0.5s forwards;
+            backdrop-filter: blur(3px);
+        }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    </style>
+</head>
+<body>
+    <div class="cloud" style="width:200px;height:60px;top:15%;animation-duration:30s;"></div>
+    <div class="cloud" style="width:150px;height:40px;top:30%;animation-duration:40s;animation-delay:-5s;"></div>
+
+    <div class="header">
+        <h1>Untaian Doa di Langit</h1>
+        <p style="font-family:'Caveat';font-size:1.3rem;color:var(--dusty);">Klik bunga untuk mengumpulkan harapan</p>
+    </div>
+
+    <div class="main-layout">
+        <div class="visual-area">
+            <div class="bouquet-box" id="bouquet"></div>
+            <div class="vase-container">
+                <div class="flowers-in-vase" id="vaseTarget"></div>
+                <div class="vase-icon">🏺</div>
+            </div>
+        </div>
+        <div id="prayer-list"></div>
+    </div>
+
+    <script>
+        var prayers = [
+            "Semoga nasimu selalu hangat, bantalmu selalu dingin, sinyalmu selalu penuh, bateraimu tidak cepat habis.",
+            "Semoga hujan turun setelah kamu sampai, semoga panas tidak mengganggu aktivitasmu.",
+            "Semoga tidurmu selalu nyenyak, bangunmu tidak pernah berat, hatimu selalu ringan, pikiranmu selalu tenang, lelahmu cepat reda, usahamu tidak sia-sia.",
+            "Semoga perjalananmu selalu aman, selalu menemukan jalan pulang.",
+            "Semoga kamu tidak pernah merasa sendirian, harapanmu selalu hidup.",
+            "Semoga tangismu tidak pernah terlalu sesak.",
+            "Semoga sorot matahari senja selalu menyembuhkanmu.",
+            "Semoga jalan sepimu selalu terasa damai.",
+            "Semoga bangunmu tidak membawa sisa sedih semalam.",
+            "Semoga pakaianmu selalu nyaman dipakai.",
+            "Semoga diammu selalu dimengerti.",
+            "Semoga bahumu tidak sering menahan beban sendiri.",
+            "Semoga lelahmu selalu menemukan istirahat yang layak, pagi tidak pernah membuatmu ingin menyerah.",
+            "Semoga hari esok tidak pernah menakutkan."
+        ];
+        var flowersIcon = ['🌸','🌷','🌹','🌺','🌻','🌼'];
+        var bouquet = document.getElementById('bouquet');
+        var prayerList = document.getElementById('prayer-list');
+        var vaseTarget = document.getElementById('vaseTarget');
+        var indexDoa = 0;
+
+        function init() {
+            prayers.forEach(function(_, i) {
+                var f = document.createElement('div');
+                f.className = 'flower';
+                f.innerHTML = flowersIcon[i % flowersIcon.length];
+                var angle = Math.random() * Math.PI * 2;
+                var dist = Math.random() * 80 + 10;
+                f.style.left = 'calc(50% + ' + (Math.cos(angle)*dist) + 'px - 15px)';
+                f.style.top  = 'calc(50% + ' + (Math.sin(angle)*dist) + 'px - 15px)';
+                f.addEventListener('click', petik);
+                bouquet.appendChild(f);
+            });
+        }
+
+        function petik(e) {
+            if (indexDoa >= prayers.length) return;
+            var el = e.currentTarget;
+            el.style.pointerEvents = 'none';
+            var vRect = document.querySelector('.vase-icon').getBoundingClientRect();
+            var eRect = el.getBoundingClientRect();
+            el.style.transition = 'all 0.8s cubic-bezier(0.5,0,0.5,1)';
+            el.style.transform = 'translate(' + (vRect.left - eRect.left + 20) + 'px,' + (vRect.top - eRect.top - 40) + 'px) scale(0.4)';
+            el.style.opacity = '0';
+            var captured = indexDoa;
+            var icon = el.innerHTML;
+            indexDoa++;
+            setTimeout(function() {
+                el.remove();
+                var vf = document.createElement('div');
+                vf.innerHTML = icon;
+                vf.style.fontSize = '1.4rem';
+                vf.style.margin = '-4px';
+                vf.style.animation = 'fadeIn 0.5s forwards';
+                vaseTarget.appendChild(vf);
+                var item = document.createElement('div');
+                item.className = 'prayer-item';
+                item.innerHTML = '<span style="font-family:\'Playfair Display\';color:var(--mocha);font-weight:bold;">' + (captured+1) + '.</span> ' + prayers[captured];
+                prayerList.appendChild(item);
+                item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 800);
+        }
+
+        init();
+    </script>
+</body>
+</html>
